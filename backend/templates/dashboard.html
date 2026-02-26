@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Course Recommender</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand"><i class="fas fa-graduation-cap"></i> AI Learning</div>
+        <div class="nav-links">
+            <a href="#" onclick="showSection('profile')"><i class="fas fa-user"></i> Profile</a>
+            <a href="#" onclick="showSection('courses')"><i class="fas fa-book"></i> Courses</a>
+            <a href="#" onclick="showSection('learning')"><i class="fas fa-chart-line"></i> Learning</a>
+            <a href="#" onclick="showSection('achievements')"><i class="fas fa-trophy"></i> Achievements</a>
+            <a href="/logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </nav>
+    
+    <div class="dashboard">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-fire"></i>
+                <h3 id="streakCount">0</h3>
+                <p>Day Streak</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-star"></i>
+                <h3 id="levelCount">1</h3>
+                <p>Level</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <h3 id="todayMinutes">0</h3>
+                <p>Minutes Today</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-trophy"></i>
+                <h3 id="achievementCount">0</h3>
+                <p>Achievements</p>
+            </div>
+        </div>
+        
+        <section id="profileSection" class="section">
+            <h2><i class="fas fa-user-circle"></i> Complete Your Profile</h2>
+            <form onsubmit="updateProfile(event)" class="profile-form">
+                <input type="text" id="name" placeholder="Full Name" required>
+                <select id="qualification" required>
+                    <option value="">Select Qualification</option>
+                    <option value="Student">Student</option>
+                    <option value="Graduate">Graduate</option>
+                    <option value="Professional">Professional</option>
+                    <option value="Expert">Expert</option>
+                </select>
+                <select id="experience" required>
+                    <option value="">Experience Level</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                    <option value="Expert">Expert</option>
+                </select>
+                <input type="text" id="skills" placeholder="Skills (comma separated)" required>
+                <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Save Profile</button>
+            </form>
+        </section>
+        
+        <section id="coursesSection" class="section hidden">
+            <h2><i class="fas fa-book-open"></i> Courses</h2>
+            
+            <div class="trending-section">
+                <h3><i class="fas fa-fire"></i> Trending Career Paths</h3>
+                <div class="trending-grid" id="trendingCourses"></div>
+            </div>
+            
+            <div class="course-actions">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchCourse" placeholder="Search courses (e.g., python, AI, web development)..." oninput="searchCourses()">
+                </div>
+                <button onclick="getCourses()" class="btn-primary"><i class="fas fa-magic"></i> Get Recommendations</button>
+                <button onclick="getAllCourses()" class="btn-secondary"><i class="fas fa-list"></i> Browse All</button>
+            </div>
+            
+            <div id="coursesList" class="courses-grid"></div>
+        </section>
+        
+        <section id="learningSection" class="section hidden">
+            <h2><i class="fas fa-chart-bar"></i> Daily Learning</h2>
+            <div class="learning-tracker">
+                <h3>Log Today's Learning</h3>
+                <form onsubmit="logLearning(event)">
+                    <input type="number" id="minutes" placeholder="Minutes studied" min="1" required>
+                    <input type="text" id="courseName" placeholder="Course name" required>
+                    <button type="submit" class="btn-primary"><i class="fas fa-plus"></i> Log Learning</button>
+                </form>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card" onclick="openQuiz()">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>Take Quiz</h3>
+                    <p>Test your knowledge</p>
+                </div>
+                <div class="feature-card" onclick="openGame()">
+                    <i class="fas fa-gamepad"></i>
+                    <h3>Coding Games</h3>
+                    <p>Learn by playing</p>
+                </div>
+                <div class="feature-card" onclick="openChallenge()">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Live Challenge</h3>
+                    <p>Compete with others</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="achievementsSection" class="section hidden">
+            <h2><i class="fas fa-medal"></i> Your Achievements</h2>
+            <div id="achievementsList" class="achievements-grid"></div>
+        </section>
+    </div>
+    
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AI Course Recommender</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="form-container" id="loginForm">
+            <h1><i class="fas fa-graduation-cap"></i> Welcome Back</h1>
+            <p class="subtitle">Login to continue your learning journey</p>
+            
+            <form onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="loginUsername" placeholder="Username" required>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                </div>
+                
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+            
+            <p class="toggle-text">Don't have an account? <a href="#" onclick="toggleForm()">Register</a></p>
+        </div>
+        
+        <div class="form-container hidden" id="registerForm">
+            <h1><i class="fas fa-user-plus"></i> Create Account</h1>
+            <p class="subtitle">Start your AI-powered learning journey</p>
+            
+            <form onsubmit="handleRegister(event)">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="regUsername" placeholder="Username" required>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="regEmail" placeholder="Email" required>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="regPassword" placeholder="Password" required>
+                </div>
+                
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-rocket"></i> Register
+                </button>
+            </form>
+            
+            <p class="toggle-text">Already have an account? <a href="#" onclick="toggleForm()">Login</a></p>
+        </div>
+    </div>
+    
+    <div class="particles"></div>
+    
+    <script src="{{ url_for('static', filename='login.js') }}"></script>
+</body>
+</html>
